@@ -1,0 +1,20 @@
+{
+  "servers": {
+    "github-issues-java": {
+      "type": "stdio",
+      "command": "mvn",
+      "args": ["-f", "exercises/02-github-issues-java/starter/pom.xml", "spring-boot:run", "-q"],
+      "env": {
+        "GITHUB_TOKEN": "${input:githubToken}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "githubToken",
+      "type": "promptString",
+      "description": "GitHub Personal Access Token (with repo scope)",
+      "password": true
+    }
+  ]
+}

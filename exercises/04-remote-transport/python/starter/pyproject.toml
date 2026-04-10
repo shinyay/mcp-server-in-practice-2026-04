@@ -1,0 +1,13 @@
+[project]
+name = "github-issues-mcp-remote"
+version = "0.1.0"
+description = "GitHub Issues MCP Server - Remote Transport Exercise"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "httpx>=0.27.0",
+    "python-dotenv>=1.0.0",
+    "uvicorn>=0.30.0",
+    "PyJWT>=2.8.0",
+    "cryptography>=42.0.0",
+]

@@ -1,0 +1,157 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Java - Maven
+target/
+*.class
+*.jar
+*.war
+.settings/
+.project
+.classpath
+.factorypath
+*.jks
+
+# Java - Gradle
+.gradle/
+build/
+gradle/
+gradlew
+gradlew.bat
+
+# IDE - IntelliJ/JetBrains
+.idea/
+*.iml
+*.iws
+*.ipr
+*.swp
+*.swo
+*~
+
+# IDE - VS Code (selective)
+.vscode/settings.json
+.vscode/launch.json
+.vscode/tasks.json
+.vscode/extensions.json
+!.vscode/mcp.json
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# OS
+.DS_Store
+Thumbs.db
+.directory
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# Azure
+.azure/
+local.settings.json
+.azureappconfig
+
+# Docker
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Secrets & Environment
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.local
+.env.*.local
+.env.prod
+.env.test
+secrets.txt
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Build Artifacts
+dist/
+build/
+*.out
+*.log
+
+# OS Temporary Files
+*.tmp
+*.temp
+tmp/
+temp/
+
+# IDE - Other
+.classpath
+.factorypath
+.c9/
+*.launch
+.netrc
+.python-version
+.ruby-version
+
+# Misc
+.sass-cache/
+.cache
+.parcel-cache
+.next
+out/
+coverage/
+.nyc_output/
+
+# Node.js / TypeScript
+.tsbuildinfo
+
+# Go
+bin/
+*.exe
+
+# .NET / C#
+obj/
+*.user
+*.suo
+packages/
+
+# Local development overrides
+local.conf
+*.local
+docker-compose.dev.yml

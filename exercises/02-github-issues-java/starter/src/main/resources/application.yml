@@ -1,0 +1,10 @@
+spring:
+  ai:
+    mcp:
+      server:
+        name: github-issues-java
+        version: 1.0.0
+
+github:
+  token: ${GITHUB_TOKEN}
+  api-url: https://api.github.com

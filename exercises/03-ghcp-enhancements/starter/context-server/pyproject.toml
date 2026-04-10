@@ -1,0 +1,8 @@
+[project]
+name = "project-context-mcp"
+version = "0.1.0"
+description = "Context Enrichment MCP Server - Workshop Exercise"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=2.0.0",
+]

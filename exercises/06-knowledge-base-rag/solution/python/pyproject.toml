@@ -1,0 +1,13 @@
+[project]
+name = "knowledge-base-mcp"
+version = "0.1.0"
+description = "Knowledge Base MCP Server with Azure AI Search + Cosmos DB"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "azure-search-documents>=11.6.0",
+    "azure-cosmos>=4.7.0",
+    "azure-identity>=1.17.0",
+    "python-dotenv>=1.0.0",
+    "uvicorn>=0.30.0",
+]

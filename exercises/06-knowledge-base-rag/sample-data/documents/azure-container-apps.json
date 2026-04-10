@@ -1,0 +1,9 @@
+{
+  "id": "azure-container-apps",
+  "title": "Deploying MCP Servers to Azure Container Apps",
+  "category": "deployment",
+  "content": "Azure Container Apps is the recommended platform for deploying remote MCP servers. It provides native support for long-lived HTTP connections, built-in auto-scaling, and seamless integration with Azure Managed Identity.\n\n## Why Container Apps?\n\n- Native HTTP/2 and WebSocket support\n- Scale-to-zero capability\n- Built-in HTTPS with custom domains\n- Managed Identity for secure service access\n- Simple Dockerfile-based deployment\n\n## Deployment Steps\n\n1. Containerize your MCP server with a Dockerfile\n2. Push to Azure Container Registry\n3. Deploy with `az containerapp up`\n4. Configure ingress and environment variables",
+  "tags": ["azure", "container-apps", "deployment", "cloud"],
+  "created_at": "2026-02-01T00:00:00Z",
+  "updated_at": "2026-03-20T00:00:00Z"
+}

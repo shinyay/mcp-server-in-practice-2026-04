@@ -1,0 +1,21 @@
+{
+  "name": "MCP Workshop — RAG Knowledge Base (Python)",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.copilot",
+        "github.copilot-chat",
+        "ms-python.python",
+        "ms-python.vscode-pylance"
+      ]
+    }
+  },
+  "postCreateCommand": "pip install fastmcp azure-search-documents azure-cosmos azure-identity python-dotenv uvicorn",
+  "forwardPorts": [8000],
+  "remoteUser": "vscode"
+}

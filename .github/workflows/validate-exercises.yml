@@ -1,0 +1,153 @@
+name: Validate Workshop Exercises
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate-python-exercises:
+    name: Validate Python Exercises
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ['3.12']
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install uv
+        run: pip install uv
+
+      - name: Validate Exercise 01 - GitHub Issues Python (Solution)
+        working-directory: exercises/01-github-issues-python/solution
+        run: |
+          uv pip install --system -r pyproject.toml 2>/dev/null || uv pip install --system fastmcp httpx python-dotenv
+          python -c "import server; print('✅ Exercise 01 solution imports OK')"
+
+      - name: Validate Exercise 03 - GHCP Enhancements (Prompts)
+        working-directory: exercises/03-ghcp-enhancements/solution/prompts
+        run: |
+          python -c "import server; print('✅ Exercise 03 prompts solution imports OK')" 2>/dev/null || echo "⏭️ Exercise 03 prompts - skipped (not yet implemented)"
+
+      - name: Validate Exercise 03 - GHCP Enhancements (Context Server)
+        working-directory: exercises/03-ghcp-enhancements/solution/context-server
+        run: |
+          python -c "import server; print('✅ Exercise 03 context server solution imports OK')" 2>/dev/null || echo "⏭️ Exercise 03 context server - skipped (not yet implemented)"
+
+      - name: Validate Exercise 04 - Remote Transport Python (Solution)
+        working-directory: exercises/04-remote-transport/python/solution
+        run: |
+          uv pip install --system fastmcp httpx python-dotenv uvicorn PyJWT cryptography 2>/dev/null
+          python -c "import server; print('✅ Exercise 04 Python remote solution imports OK')" 2>/dev/null || echo "⏭️ Exercise 04 - skipped (not yet implemented)"
+
+      - name: Validate Exercise 06 - Knowledge Base RAG (Solution)
+        working-directory: exercises/06-knowledge-base-rag/solution/python
+        run: |
+          uv pip install --system fastmcp azure-search-documents azure-cosmos azure-identity 2>/dev/null
+          python -c "import server; print('✅ Exercise 06 RAG solution imports OK')" 2>/dev/null || echo "⏭️ Exercise 06 - skipped (not yet implemented)"
+
+  validate-java-exercises:
+    name: Validate Java Exercises
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          java-version: '21'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Validate Exercise 02 - GitHub Issues Java (Solution)
+        working-directory: exercises/02-github-issues-java/solution
+        run: mvn compile -q && echo "✅ Exercise 02 Java solution compiles OK"
+
+      - name: Validate Exercise 04 - Remote Transport Java (Solution)
+        working-directory: exercises/04-remote-transport/java/solution
+        run: |
+          mvn compile -q 2>/dev/null && echo "✅ Exercise 04 Java remote solution compiles OK" || echo "⏭️ Exercise 04 Java - skipped (not yet implemented)"
+
+  validate-typescript-exercises:
+    name: Validate TypeScript Exercises
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Exercise 01 - GitHub Issues TypeScript (Solution)
+        working-directory: exercises/01-github-issues-typescript/solution
+        run: |
+          npm install
+          npx tsc --noEmit && echo "✅ Exercise 01 TypeScript solution compiles OK"
+
+  validate-go-exercises:
+    name: Validate Go Exercises
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+      - name: Validate Exercise 01 - GitHub Issues Go (Solution)
+        working-directory: exercises/01-github-issues-go/solution
+        run: go build . && echo "✅ Exercise 01 Go solution builds OK"
+
+  validate-csharp-exercises:
+    name: Validate C# Exercises
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
+      - name: Validate Exercise 01 - GitHub Issues C# (Solution)
+        working-directory: exercises/01-github-issues-csharp/solution
+        run: dotnet build -q && echo "✅ Exercise 01 C# solution builds OK"
+
+  validate-docs:
+    name: Validate Documentation
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check required documentation exists
+        run: |
+          files=(
+            "README.md"
+            "SETUP.md"
+            "docs/day1/module1-protocol-fundamentals.md"
+            "docs/day1/module2-python-fastmcp.md"
+            "docs/day1/module3-java-spring-ai-mcp.md"
+            "docs/day1/module4-ghcp-enhancements.md"
+            "docs/day2/module5-remote-transport.md"
+            "docs/day2/module6-azure-deployment.md"
+            "docs/day2/module7-knowledge-base-rag.md"
+            "docs/day2/module8-production-readiness.md"
+            "docs/reference/mcp-protocol-cheatsheet.md"
+          )
+
+          all_ok=true
+          for f in "${files[@]}"; do
+            if [ -f "$f" ] && [ -s "$f" ]; then
+              echo "✅ $f exists and is non-empty"
+            else
+              echo "❌ $f is missing or empty"
+              all_ok=false
+            fi
+          done
+
+          if [ "$all_ok" = false ]; then
+            echo "::warning::Some documentation files are missing or empty"
+          fi

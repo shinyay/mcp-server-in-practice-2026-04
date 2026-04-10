@@ -1,0 +1,21 @@
+spring:
+  ai:
+    mcp:
+      server:
+        name: github-issues-java-remote
+        version: 1.0.0
+        transport: http
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: https://login.microsoftonline.com/${AZURE_TENANT_ID}/v2.0
+          audiences: api://${AZURE_CLIENT_ID}
+
+server:
+  port: 8080
+
+github:
+  token: ${GITHUB_TOKEN}
+  api-url: https://api.github.com

@@ -1,0 +1,9 @@
+{
+  "id": "oauth-security",
+  "title": "Securing MCP Servers with OAuth 2.1",
+  "category": "security",
+  "content": "Remote MCP servers must implement authentication to protect sensitive tools and data. The MCP specification standardizes on OAuth 2.1 for authentication.\n\n## OAuth 2.1 in MCP\n\nMCP servers publish their OAuth metadata at `/.well-known/oauth-protected-resource`. Clients discover the authorization server and perform standard OAuth flows.\n\n## Azure Entra ID Integration\n\nAzure Entra ID (formerly Azure Active Directory) is a popular identity provider for MCP servers. It supports:\n- JWT token validation\n- JWKS key rotation\n- Fine-grained scopes\n- Managed Identity for service-to-service auth",
+  "tags": ["security", "oauth", "authentication", "azure-entra-id"],
+  "created_at": "2026-02-10T00:00:00Z",
+  "updated_at": "2026-03-25T00:00:00Z"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "mcp-overview",
+  "title": "What is Model Context Protocol (MCP)?",
+  "category": "protocol",
+  "content": "Model Context Protocol (MCP) is an open standard for connecting AI models to external data sources and tools. Created by Anthropic and now managed by the Agentic AI Foundation under the Linux Foundation, MCP provides a universal protocol that enables any AI application to securely access any data source or tool through a standardized interface.\n\n## Key Concepts\n\nMCP follows a client-server architecture where:\n- **Hosts** are applications like VS Code or Claude Desktop\n- **Clients** maintain connections to MCP servers\n- **Servers** expose tools, resources, and prompts\n\n## The Problem MCP Solves\n\nBefore MCP, integrating AI models with external tools required custom code for each model-tool combination. With N models and M tools, this meant N×M integrations. MCP reduces this to N+M by providing a single protocol that any model and any tool can implement.",
+  "tags": ["mcp", "protocol", "overview", "architecture"],
+  "created_at": "2026-01-15T00:00:00Z",
+  "updated_at": "2026-03-01T00:00:00Z"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "spring-ai-mcp",
+  "title": "MCP Servers with Spring AI",
+  "category": "development",
+  "content": "Spring AI provides first-class support for building MCP servers in Java. Using annotations like @Tool and @ToolParam, developers can expose functionality to AI agents with minimal boilerplate.\n\n## Key Features\n\n- Annotation-based tool registration (@Tool, @ToolParam)\n- Spring IoC integration for dependency injection\n- Support for both stdio and HTTP transports\n- Auto-configuration via Spring Boot starters\n\n## Getting Started\n\nAdd `spring-ai-starter-mcp-server` to your Maven or Gradle project, annotate your service methods with @Tool, and configure the transport in application.yml.",
+  "tags": ["java", "spring-ai", "development", "spring-boot"],
+  "created_at": "2026-02-15T00:00:00Z",
+  "updated_at": "2026-03-28T00:00:00Z"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "MCP Workshop — RAG Knowledge Base (Java)",
+  "image": "mcr.microsoft.com/devcontainers/java:21-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.copilot",
+        "github.copilot-chat",
+        "vscjava.vscode-java-pack"
+      ]
+    }
+  },
+  "postCreateCommand": "cd starter/java && mvn dependency:go-offline -q 2>/dev/null || true",
+  "forwardPorts": [8080],
+  "remoteUser": "vscode"
+}

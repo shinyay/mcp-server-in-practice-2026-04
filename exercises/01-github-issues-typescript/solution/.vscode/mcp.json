@@ -1,0 +1,20 @@
+{
+  "servers": {
+    "github-issues-typescript": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["tsx", "src/server.ts"],
+      "env": {
+        "GITHUB_TOKEN": "${input:githubToken}"
+      }
+    }
+  },
+  "inputs": [
+    {
+      "id": "githubToken",
+      "type": "promptString",
+      "description": "GitHub Personal Access Token (with repo scope)",
+      "password": true
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+# =============================================================================
+# Spring Boot Observability Configuration for MCP Servers
+# =============================================================================
+# Add to (or merge with) your existing application.yml for production
+# observability. Covers health checks, Prometheus metrics, distributed
+# tracing, and Azure Application Insights integration.
+# =============================================================================
+
+management:
+  endpoints:
+    web:
+      exposure:
+        # Expose actuator endpoints needed by monitoring systems
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      # Global tag applied to every metric for easy filtering in dashboards
+      application: mcp-server
+    distribution:
+      percentiles-histogram:
+        # Publish latency histograms so Prometheus can compute arbitrary
+        # percentiles (p50, p95, p99) via histogram_quantile()
+        http.server.requests: true
+  tracing:
+    sampling:
+      # Sample 100 % of traces during development / workshop;
+      # reduce in production (e.g., 0.1 for 10 %) to control costs
+      probability: 1.0
+
+spring:
+  application:
+    name: mcp-server
+
+# ---------------------------------------------------------------------------
+# Azure Application Insights (optional – leave blank for local dev)
+# ---------------------------------------------------------------------------
+applicationinsights:
+  connection-string: ${APPLICATIONINSIGHTS_CONNECTION_STRING:}
+
+# ---------------------------------------------------------------------------
+# Structured logging with trace correlation
+# ---------------------------------------------------------------------------
+logging:
+  pattern:
+    # Include traceId and spanId so log lines can be correlated with
+    # distributed traces in Application Insights or Jaeger
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg traceId=%X{traceId} spanId=%X{spanId}%n"

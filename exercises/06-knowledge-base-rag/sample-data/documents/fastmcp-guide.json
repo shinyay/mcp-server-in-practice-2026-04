@@ -1,0 +1,9 @@
+{
+  "id": "fastmcp-guide",
+  "title": "Building MCP Servers with FastMCP",
+  "category": "development",
+  "content": "FastMCP is the most popular Python framework for building MCP servers. It provides a decorator-based API that makes creating tools, resources, and prompts simple and intuitive.\n\n## Getting Started\n\n```python\nfrom fastmcp import FastMCP\n\nmcp = FastMCP('my-server')\n\n@mcp.tool()\nasync def hello(name: str) -> str:\n    return f'Hello, {name}!'\n\nmcp.run()\n```\n\n## Key Features\n\n- Automatic JSON Schema generation from Python type hints\n- Built-in support for both stdio and Streamable HTTP transports\n- Async-first design with synchronous fallback\n- Minimal boilerplate — a working server in under 10 lines",
+  "tags": ["python", "fastmcp", "development", "tutorial"],
+  "created_at": "2026-01-20T00:00:00Z",
+  "updated_at": "2026-03-15T00:00:00Z"
+}

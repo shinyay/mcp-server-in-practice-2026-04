@@ -1,0 +1,20 @@
+{
+  "name": "MCP Workshop — RAG Knowledge Base (Go)",
+  "image": "mcr.microsoft.com/devcontainers/go:1.22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.copilot",
+        "github.copilot-chat",
+        "golang.go"
+      ]
+    }
+  },
+  "postCreateCommand": "cd starter/go && go mod download",
+  "forwardPorts": [8000],
+  "remoteUser": "vscode"
+}

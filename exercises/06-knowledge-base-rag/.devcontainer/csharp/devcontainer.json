@@ -1,0 +1,20 @@
+{
+  "name": "MCP Workshop — RAG Knowledge Base (C#)",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:9.0-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/azure-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "github.copilot",
+        "github.copilot-chat",
+        "ms-dotnettools.csdevkit"
+      ]
+    }
+  },
+  "postCreateCommand": "cd starter/csharp && dotnet restore 2>/dev/null || true",
+  "forwardPorts": [8080],
+  "remoteUser": "vscode"
+}
